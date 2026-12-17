@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+burn-key.json
+*burn-key*
+video/.frames/

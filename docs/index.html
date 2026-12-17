@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuietTill. Private payment watching on BNB Chain</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><h1>QuietTill</h1><p>A payment agent that watches BNB Chain invoices through the Nym mixnet, and refuses to fall back to clearnet.</p></header>
+<main>
+<section><h2>Why</h2><p>Watching many invoices from one clearnet IP links every wallet and customer to one operator in the RPC provider logs. QuietTill routes the watch through the mixnet. The provider still sees the query content. It does not see who asked.</p></section>
+<section><h2>Leak guard, live in this page</h2>
+<p>This page installs the guard and ships a Content Security Policy that blocks https connections to RPC hosts. Try to leak:</p>
+<button id="leak">Attempt direct BSC RPC fetch</button>
+<pre id="log" aria-live="polite">guard installed. no attempts yet.</pre></section>
+<section><h2>Invoice</h2>
+<label>Pay to address <input id="payTo" placeholder="0x..."></label>
+<label>Token contract <input id="token" value="0x55d398326f99059ff775485246999027b3197955"></label>
+<label>Amount, smallest unit <input id="amount" inputmode="numeric" placeholder="1000000000000000000"></label>
+<button id="add">Queue invoice for the agent</button>
+<pre id="queue">no invoices queued. The Node agent checks the queue through the mixnet: npm run demo</pre></section>
+<section><h2>Trust shift, stated plainly</h2>
+<ul>
+<li>Your IP moves from the RPC provider to the Nym entry gateway. The gateway sees your IP, not your destinations.</li>
+<li>The IPR exit sees destination IP and port. Payload stays TLS ciphertext.</li>
+<li>The RPC provider sees the full query content, from the exit IP.</li>
+<li>Bootstrap to validator.nymtech.net and the gateway websocket are clearnet. Every Routing Report lists them.</li>
+<li>A wallet extension, if you use one, talks clearnet on its own. QuietTill holds no keys and cannot route extension traffic.</li>
+<li>If the tunnel is down, the agent stops. There is no silent clearnet fallback.</li>
+</ul></section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
